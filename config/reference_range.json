@@ -1,0 +1,6 @@
+{
+    "Hemoglobin": {
+        "Male": {"min": 12, "max": 16},
+        "Female": {"min": 12, "max": 16}
+    }
+}

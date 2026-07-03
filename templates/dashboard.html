@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="fw-bold text-primary border-bottom pb-2">Overview Statistics</h2>
+    </div>
+</div>
+
+<!-- Pipeline Stats Cards -->
+<div class="row text-center mb-5">
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-white">
+            <div class="card-body">
+                <h5 class="text-muted mb-1">Total Files</h5>
+                <h2 class="text-dark fw-bold">{{ stats.get('files_processed', 0) }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-white">
+            <div class="card-body">
+                <h5 class="text-muted mb-1">Total DB Records</h5>
+                <h2 class="text-primary fw-bold">{{ stats.get('total_db_records', 0) }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-white">
+            <div class="card-body">
+                <h5 class="text-muted mb-1">Duplicate Records</h5>
+                <h2 class="text-warning fw-bold">{{ stats.get('duplicate_records', 0) }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-white">
+            <div class="card-body">
+                <h5 class="text-muted mb-1">Failed Records</h5>
+                <h2 class="text-danger fw-bold">{{ stats.get('failed_records', 0) }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Validation Analytics Breakdown -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white border-0 pt-4 pb-0">
+                <h4 class="fw-bold text-secondary">Analytics Breakdown</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    {% for status, count in stats.get('analytics', {}).items() %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 mb-2">
+                            <span class="fs-5">{{ status }}</span>
+                            <span class="badge 
+                                {% if status == 'Within Range' %} bg-success 
+                                {% elif status == 'Outlier' or status == 'Invalid' %} bg-danger 
+                                {% else %} bg-warning text-dark {% endif %} 
+                                rounded-pill fs-6">{{ count }}</span>
+                        </li>
+                    {% else %}
+                        <li class="text-muted">No analytics data available.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clinic Statistics -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white border-0 pt-4 pb-0">
+                <h4 class="fw-bold text-secondary">Clinic Statistics</h4>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover table-borderless">
+                    <thead class="table-light rounded">
+                        <tr>
+                            <th>Clinic Name</th>
+                            <th class="text-end">Records Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for clinic, count in stats.get('clinic_stats', {}).items() %}
+                        <tr>
+                            <td class="fw-medium">{{ clinic or 'Unknown Clinic' }}</td>
+                            <td class="text-end text-primary fw-bold">{{ count }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="2" class="text-muted">No clinic data available.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

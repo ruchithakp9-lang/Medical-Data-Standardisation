@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "name": "Riya",
+    "age": 23,
+    "gender": "Female",
+    "clinic": "City Hospital",
+    "date": "2026-07-03",
+    "test": "Hb",
+    "result": "13.8 g/dl"
+  },
+  {
+    "id": 2,
+    "name": "Rahul",
+    "age": 27,
+    "gender": "Male",
+    "clinic": "City Hospital",
+    "date": "2026-07-02",
+    "test": "Hb",
+    "result": "15.5 g/dl"
+  },
+  {
+    "id": 3,
+    "name": "Sneha",
+    "age": 25,
+    "gender": "Female",
+    "clinic": "Aster Hospital",
+    "date": "2026-07-01",
+    "test": "Hb",
+    "result": "14.2 g/dl"
+  },
+  {
+    "id": 4,
+    "name": "Vikram",
+    "age": 30,
+    "gender": "Male",
+    "clinic": "Manipal Hospital",
+    "date": "2026-06-30",
+    "test": "Hb",
+    "result": "16.1 g/dl"
+  },
+  {
+    "id": 5,
+    "name": "Arjun",
+    "age": 29,
+    "gender": "Male",
+    "clinic": "Apollo Hospital",
+    "date": "2026-06-29",
+    "test": "Hb",
+    "result": "18.2 g/dl"
+  },
+  {
+    "id": 6,
+    "name": "Priya",
+    "age": 26,
+    "gender": "Female",
+    "clinic": "Narayana Hospital",
+    "date": "2026-06-28",
+    "test": "Hb",
+    "result": "16.0 g/dl"
+  },
+  {
+    "id": 7,
+    "name": "Anjali",
+    "age": 24,
+    "gender": "Female",
+    "clinic": "Apollo Hospital",
+    "date": "2026-06-27",
+    "test": "Hb",
+    "result": "10.5 g/dl"
+  },
+  {
+    "id": 8,
+    "name": "Kiran",
+    "age": 31,
+    "gender": "Male",
+    "clinic": "Fortis Hospital",
+    "date": "2026-06-26",
+    "test": "Hb",
+    "result": "12.2 g/dl"
+  },
+  {
+    "id": 9,
+    "name": "Suresh",
+    "age": 35,
+    "gender": "Male",
+    "clinic": "Aster Hospital",
+    "date": "2026-06-25",
+    "test": "Hb",
+    "result": "55.0 g/dl"
+  },
+  {
+    "id": 10,
+    "name": "Megha",
+    "age": 22,
+    "gender": "Female",
+    "clinic": "Apollo Hospital",
+    "date": "2026-06-24",
+    "test": "Hb",
+    "result": "2.0 g/dl"
+  }
+]
